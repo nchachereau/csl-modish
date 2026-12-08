@@ -1,4 +1,4 @@
-CMD := deno compile --allow-read --allow-env="NO_COLOR,FORCE_COLOR,CLICOLOR_FORCE" --include locales/
+CMD := deno compile --allow-read --allow-env --include locales/
 MAIN := src/main.ts
 SOURCES := $(shell find src/ -type f -name '*.ts')
 
