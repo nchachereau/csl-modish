@@ -1,6 +1,7 @@
 import type * as CSL from "./csl.ts";
 // @ts-types="./citeproc.d.ts"
 import citeproc from "citeproc";
+import type { Citation, Engine, Sys } from "citeproc";
 import * as path from "jsr:@std/path";
 import { realPathSync } from "jsr:@std/fs/unstable-real-path";
 
@@ -118,7 +119,7 @@ export class Bibliographer {
    * Instance of Engine from citeproc-js.
    * @internal
    */
-  _processor: citeproc.Engine | undefined;
+  _processor: Engine | undefined;
 
   /** Construct a new instance. */
   constructor() {
@@ -134,7 +135,7 @@ export class Bibliographer {
    *   Defaults to 'en'. Ignored when the style defines a `default-locale`.
    */
   loadStyle(stylePath: string, lang = "en") {
-    const sys: citeproc.Sys = {
+    const sys: Sys = {
       retrieveLocale: (l: string) => {
         const localeFilePath = path.join(
           import.meta.dirname as string,
@@ -308,7 +309,7 @@ export class Bibliographer {
         throw new UnregisteredItemError(item.id);
       }
     }
-    const citation: citeproc.Citation = {
+    const citation: Citation = {
       citationItems: items,
       properties: { noteIndex: noteIndex },
     };

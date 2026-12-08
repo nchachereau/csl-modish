@@ -343,3 +343,8 @@ export class Engine {
     uncitedItemIds?: string[],
   ): RebuildProcessorStateData[];
 }
+
+declare const citeproc: {
+  Engine: typeof Engine;
+};
+export default citeproc;
